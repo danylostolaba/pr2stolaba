@@ -1,0 +1,16 @@
+<body>
+    <h1 id="typewriter"></h1>
+
+    <script>
+        const phrase = prompt("Введіть фразу для друку:") || "Привіт! Це ефект друкарської машинки.";
+        const element = document.getElementById('typewriter');
+        let index = 0;
+        const typingInterval = setInterval(() => {
+            element.textContent += phrase[index];
+            index++;
+            if (index >= phrase.length) {
+                clearInterval(typingInterval);
+            }
+        }, 200);
+    </script>
+</body>

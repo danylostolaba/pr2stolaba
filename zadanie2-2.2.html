@@ -1,0 +1,26 @@
+<body>
+    <input type="text" id="clock" size="10">
+
+    <script>
+        function addLeadingZero(number) {
+            return number < 10 ? '0' + number : number;
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const hours = addLeadingZero(now.getHours());
+            const minutes = addLeadingZero(now.getMinutes());
+            const seconds = addLeadingZero(now.getSeconds());
+            document.getElementById('clock').value = `${hours}:${minutes}:${seconds}`;
+        }
+        const intervalId = setInterval(updateClock, 5000);
+
+        updateClock();
+
+
+        setTimeout(() => {
+            clearInterval(intervalId);
+            window.close();
+        }, 30000);
+    </script>
+</body>

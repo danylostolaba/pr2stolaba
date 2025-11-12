@@ -1,0 +1,17 @@
+<body>
+    <input type="text" id="chas" size="10">
+
+    <script>
+        function addLeadingZero(number) {
+            return number < 10 ? '0' + number : number;
+        }
+
+        const hours = 7;
+        const minutes = 5;
+        const seconds = 9;
+
+        const timeString = `${addLeadingZero(hours)}:${addLeadingZero(minutes)}:${addLeadingZero(seconds)}`;
+        document.getElementById('chas').value = timeString;
+        console.log(timeString);
+    </script>
+</body>
